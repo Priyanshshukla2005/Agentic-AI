@@ -11,6 +11,19 @@ test set, from our baseline (plan_v1) to the default (plan_v5). See
 **Stack:** Python · FastAPI · LangChain + LangGraph · open-source LLM (GPT-OSS 120B via Groq, or Llama via
 Ollama) · ChromaDB · SQLite · plain HTML/CSS/JS
 
+## Milestone 2 at a glance
+
+| | |
+|---|---|
+| **Prototype (try it, no login)** | PROTOTYPE_LINK |
+| **Reel** | REEL_LINK |
+| **Final prompts** | [`prompts/final/`](prompts/final): 8 prompts (P1–P8) · older versions in [`prompts/v1`](prompts/v1) … [`prompts/v4`](prompts/v4) |
+| **Test inputs and real outputs** | [`test-data/`](test-data): 16 test cases, results in [`test-data/outputs/test_results.md`](test-data/outputs/test_results.md) |
+| **Code** | [`app/`](app) (map in [`code/README.md`](code/README.md)) |
+| **Docs and diagrams** | [`docs/`](docs) · Milestone 2 report in `docs/milestone2/` |
+| **Changes since Milestone 1** | [`CHANGELOG.md`](CHANGELOG.md) |
+| **Run the test table yourself** | `python scripts/run_milestone_tests.py` (needs `GROQ_API_KEY`) |
+
 | Welcome | Chat | Plan | Hindi plan | Checklist + questions |
 |---|---|---|---|---|
 | ![Welcome](docs/screenshots/01_welcome.png) | ![Chat](docs/screenshots/03_chat_complete.png) | ![Plan](docs/screenshots/04_plan.png) | ![Hindi plan](docs/screenshots/06_plan_hindi_sample.png) | ![Checklist and questions](docs/screenshots/09_plan_checklist_ask.png) |
