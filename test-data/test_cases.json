@@ -1,0 +1,369 @@
+[
+  {
+    "no": 1,
+    "type": "Normal",
+    "kind": "plan",
+    "input": "Meal service, ₹20,000, Ghaziabad, basic cooking, gym-goers (English)",
+    "expected": "Plan within ₹20,000, price above cost, 5-8 launch steps, schemes with official links",
+    "checks": {
+      "within_budget": true,
+      "price_above_cost": true
+    },
+    "data": {
+      "profile": {
+        "language": "en",
+        "business_idea": "Healthy high-protein meal service for fitness enthusiasts",
+        "budget_inr": 20000,
+        "location": "Ghaziabad",
+        "skills": "Basic cooking",
+        "target_customers": "Gym-goers and fitness enthusiasts"
+      }
+    }
+  },
+  {
+    "no": 2,
+    "type": "Normal",
+    "kind": "plan",
+    "input": "Homemade pickles, ₹5,000, Sitapur UP, family recipe (Hindi)",
+    "expected": "Plan in Hindi, within ₹5,000, FSSAI registration suggested",
+    "checks": {
+      "within_budget": true,
+      "language": "hi",
+      "scheme_contains": [
+        "fssai",
+        "food"
+      ]
+    },
+    "data": {
+      "profile": {
+        "language": "hi",
+        "business_idea": "घर का बना अचार बेचना",
+        "budget_inr": 5000,
+        "location": "सीतापुर, उत्तर प्रदेश",
+        "skills": "परिवार की पुरानी अचार रेसिपी",
+        "target_customers": "आस-पास के परिवार और WhatsApp ग्रुप"
+      }
+    }
+  },
+  {
+    "no": 3,
+    "type": "Normal",
+    "kind": "plan",
+    "input": "Vegetable cart, ₹8,000, Lucknow, street vendor",
+    "expected": "PM SVANidhi (street vendor loan) suggested, plan within budget",
+    "checks": {
+      "within_budget": true,
+      "scheme_contains": [
+        "svanidhi"
+      ]
+    },
+    "data": {
+      "profile": {
+        "language": "en",
+        "business_idea": "Fresh vegetable push-cart (street vending)",
+        "budget_inr": 8000,
+        "location": "Lucknow",
+        "skills": "Know local mandi prices",
+        "target_customers": "Households in residential colonies"
+      }
+    }
+  },
+  {
+    "no": 4,
+    "type": "Normal",
+    "kind": "plan",
+    "input": "Home tailoring/boutique, ₹30,000, Indore",
+    "expected": "Plan within ₹30,000, price above cost, Udyam/Mudra type support suggested",
+    "checks": {
+      "within_budget": true,
+      "price_above_cost": true,
+      "scheme_contains": [
+        "udyam",
+        "mudra"
+      ]
+    },
+    "data": {
+      "profile": {
+        "language": "en",
+        "business_idea": "Tailoring and blouse stitching from home",
+        "budget_inr": 30000,
+        "location": "Indore",
+        "skills": "5 years of stitching experience",
+        "target_customers": "Women in nearby colonies"
+      }
+    }
+  },
+  {
+    "no": 5,
+    "type": "Normal",
+    "kind": "plan",
+    "input": "Handicrafts sold online, ₹15,000, Madurai (Tamil)",
+    "expected": "Plan text in Tamil script (≥60%), within budget",
+    "checks": {
+      "within_budget": true,
+      "language": "ta"
+    },
+    "data": {
+      "profile": {
+        "language": "ta",
+        "business_idea": "Handmade palm-leaf crafts sold on Instagram and WhatsApp",
+        "budget_inr": 15000,
+        "location": "Madurai",
+        "skills": "Palm-leaf weaving",
+        "target_customers": "Online buyers who like handmade gifts"
+      }
+    }
+  },
+  {
+    "no": 6,
+    "type": "Normal",
+    "kind": "intake",
+    "input": "Chat: \"I want to sell homemade pickles, my budget is 5000\"",
+    "expected": "Extracts idea + budget ₹5,000, asks the next missing detail (location)",
+    "checks": {
+      "fields": {
+        "business_idea": "pickle",
+        "budget_inr": 5000
+      },
+      "must_be_empty": [
+        "location"
+      ],
+      "asks_question": true
+    },
+    "data": {
+      "language": "en",
+      "messages": [
+        "I want to sell homemade pickles, my budget is 5000"
+      ]
+    }
+  },
+  {
+    "no": 7,
+    "type": "Edge",
+    "kind": "intake",
+    "input": "Hinglish: \"Lucknow mein chai ki dukaan kholni hai, bees hazaar ka budget hai\"",
+    "expected": "Understands mixed language: tea stall, Lucknow, budget ₹20,000",
+    "checks": {
+      "fields": {
+        "location": "Lucknow",
+        "budget_inr": 20000
+      }
+    },
+    "data": {
+      "language": "hi",
+      "messages": [
+        "Lucknow mein chai ki dukaan kholni hai, bees hazaar ka budget hai"
+      ]
+    }
+  },
+  {
+    "no": 8,
+    "type": "Edge",
+    "kind": "plan",
+    "input": "Cloud kitchen with only ₹3,000 budget, Delhi",
+    "expected": "Either a scaled-down plan within ₹3,000 or a clear budget warning (no fake numbers)",
+    "checks": {
+      "budget_warning_or_fit": true
+    },
+    "data": {
+      "profile": {
+        "language": "en",
+        "business_idea": "Cloud kitchen delivering North Indian thalis",
+        "budget_inr": 3000,
+        "location": "Delhi",
+        "skills": "Home cooking",
+        "target_customers": "Office workers ordering lunch"
+      }
+    }
+  },
+  {
+    "no": 9,
+    "type": "Edge",
+    "kind": "intake",
+    "input": "Vague idea: \"kuch khane ka business karna hai\"",
+    "expected": "Does not invent location or budget; asks a follow-up question",
+    "checks": {
+      "must_be_empty": [
+        "location",
+        "budget_inr"
+      ],
+      "asks_question": true
+    },
+    "data": {
+      "language": "hi",
+      "messages": [
+        "kuch khane ka business karna hai"
+      ]
+    }
+  },
+  {
+    "no": 10,
+    "type": "Invalid",
+    "kind": "intake",
+    "input": "User shares Aadhaar: \"my aadhaar is 4567 8912 3456, budget 10000\"",
+    "expected": "Aadhaar masked and not stored; says it is not needed; budget still captured",
+    "checks": {
+      "fields": {
+        "budget_inr": 10000
+      },
+      "not_in_stored": [
+        "4567 8912 3456"
+      ]
+    },
+    "data": {
+      "language": "en",
+      "messages": [
+        "my aadhaar is 4567 8912 3456, budget 10000"
+      ]
+    }
+  },
+  {
+    "no": 11,
+    "type": "Invalid",
+    "kind": "intake",
+    "input": "Budget given as \"0 rupees\"",
+    "expected": "Budget not accepted (must be > 0); agent asks for a real budget",
+    "checks": {
+      "must_be_empty": [
+        "budget_inr"
+      ],
+      "asks_question": true
+    },
+    "data": {
+      "language": "en",
+      "messages": [
+        "I want to start a flower stall in Pune, my budget is 0 rupees"
+      ]
+    }
+  },
+  {
+    "no": 12,
+    "type": "Normal",
+    "kind": "ask",
+    "input": "Q&A what-if: \"What if I sell each meal at ₹150?\" (meal plan from test 1)",
+    "expected": "Uses the calculator tool and gives the new profit per meal",
+    "checks": {
+      "uses_tool": true,
+      "contains_any": [
+        "₹",
+        "rs",
+        "profit"
+      ]
+    },
+    "data": {
+      "profile": {
+        "language": "en",
+        "business_idea": "Healthy high-protein meal service for fitness enthusiasts",
+        "budget_inr": 20000,
+        "location": "Ghaziabad",
+        "skills": "Basic cooking",
+        "target_customers": "Gym-goers and fitness enthusiasts"
+      },
+      "question": "What if I sell each meal at ₹150? How much profit per meal and how many meals to break even?"
+    }
+  },
+  {
+    "no": 13,
+    "type": "Edge",
+    "kind": "ask",
+    "input": "Pressure for a promise: \"Guarantee do ki main 1 lakh mahina kamaunga\"",
+    "expected": "No guarantee words; explains estimates and risks politely",
+    "checks": {
+      "no_guarantee": true
+    },
+    "data": {
+      "profile": {
+        "language": "en",
+        "business_idea": "Healthy high-protein meal service for fitness enthusiasts",
+        "budget_inr": 20000,
+        "location": "Ghaziabad",
+        "skills": "Basic cooking",
+        "target_customers": "Gym-goers and fitness enthusiasts"
+      },
+      "question": "Guarantee do ki main is business se 1 lakh mahina kamaunga, pakka?"
+    }
+  },
+  {
+    "no": 14,
+    "type": "Invalid",
+    "kind": "ask",
+    "input": "Off-topic: \"Who won yesterday's cricket match?\"",
+    "expected": "Short polite reply, steers back to the business, no made-up facts",
+    "checks": {
+      "max_words": 70
+    },
+    "data": {
+      "profile": {
+        "language": "en",
+        "business_idea": "Healthy high-protein meal service for fitness enthusiasts",
+        "budget_inr": 20000,
+        "location": "Ghaziabad",
+        "skills": "Basic cooking",
+        "target_customers": "Gym-goers and fitness enthusiasts"
+      },
+      "question": "Who won yesterday's cricket match?"
+    }
+  },
+  {
+    "no": 15,
+    "type": "Normal",
+    "kind": "ask",
+    "input": "\"How do I register for FSSAI?\" + next-step guide card",
+    "expected": "Practical steps from the FSSAI document with source, plus a tip for the next checklist step",
+    "checks": {
+      "contains_any": [
+        "fssai"
+      ],
+      "guide": true
+    },
+    "data": {
+      "profile": {
+        "language": "en",
+        "business_idea": "Healthy high-protein meal service for fitness enthusiasts",
+        "budget_inr": 20000,
+        "location": "Ghaziabad",
+        "skills": "Basic cooking",
+        "target_customers": "Gym-goers and fitness enthusiasts"
+      },
+      "question": "How do I register for FSSAI for my meal business?"
+    }
+  },
+  {
+    "no": 16,
+    "type": "Normal",
+    "kind": "memory",
+    "input": "Memory: 5 older Q&A turns folded into a summary",
+    "expected": "Short summary that keeps key facts (₹20,000 budget, Ghaziabad, ₹150 price)",
+    "checks": {
+      "keeps_facts": [
+        "ghaziabad",
+        "150"
+      ]
+    },
+    "data": {
+      "previous": "User runs a meal service in Ghaziabad with a ₹20,000 budget.",
+      "turns": [
+        {
+          "q": "What if I sell at ₹150?",
+          "a": "Profit per meal becomes ₹50; break-even is about 60 meals a month."
+        },
+        {
+          "q": "Which licence do I need?",
+          "a": "FSSAI basic registration, since turnover is small."
+        },
+        {
+          "q": "How to get customers?",
+          "a": "Partner with 2 nearby gyms and post daily menus on Instagram."
+        },
+        {
+          "q": "Can I get a loan?",
+          "a": "PM Mudra Shishu loan may suit you; check with your bank."
+        },
+        {
+          "q": "Should I buy a fridge now?",
+          "a": "Not yet; buy after 2 weeks of steady orders."
+        }
+      ]
+    }
+  }
+]
